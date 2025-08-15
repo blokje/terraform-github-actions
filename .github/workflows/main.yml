@@ -14,7 +14,7 @@ jobs:
       modules_changed: ${{ steps.check_paths.outputs.modules_changed }}
     steps:
       - name: "Checkout repository"
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
             fetch-depth: 0
       - name: "Get changed files and set outputs"

@@ -21,7 +21,7 @@ jobs:
       modules_changed: ${{ steps.check_paths.outputs.modules_changed }}
     steps:
       - name: "Checkout repository"
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           fetch-depth: 0
 
@@ -58,7 +58,7 @@ jobs:
       TF_WORKING_DIR: environments/acceptance
     steps:
       - name: "Checkout repository"
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: "Setup Terraform"
         uses: hashicorp/setup-terraform@v3
         with:
@@ -87,7 +87,7 @@ jobs:
       TF_WORKING_DIR: environments/production
     steps:
       - name: "Checkout repository"
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: "Setup Terraform"
         uses: hashicorp/setup-terraform@v3
         with:

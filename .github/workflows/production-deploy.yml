@@ -22,7 +22,7 @@ jobs:
     if: inputs.run_apply == true # Only run apply if explicitly told to by the calling workflow
     steps:
       - name: "Checkout repository"
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: "Setup Terraform"
         uses: hashicorp/setup-terraform@v3
         with:
@@ -47,7 +47,7 @@ jobs:
       name: production # Associate with GitHub Environment for protection/visibility
     steps:
       - name: "Checkout repository"
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: "Setup Terraform"
         uses: hashicorp/setup-terraform@v3
         with:
@@ -56,7 +56,7 @@ jobs:
         run: terraform init
         working-directory: ${{ env.TF_WORKING_DIR }}
       - name: "Download Terraform Plan Artifact"
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v5
         with:
           name: tfplan_production # Name of the artifact
           path: ${{ env.TF_WORKING_DIR }} # Path to the binary plan file
