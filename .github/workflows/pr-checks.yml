@@ -62,7 +62,7 @@ jobs:
       - name: "Setup Terraform"
         uses: hashicorp/setup-terraform@v3
         with:
-          terraform_version: "1.7.5"
+          terraform_version: "1.12.2"
       - name: "Terraform Init (Acceptance)"
         run: terraform init
         working-directory: ${{ env.TF_WORKING_DIR }}
@@ -91,7 +91,7 @@ jobs:
       - name: "Setup Terraform"
         uses: hashicorp/setup-terraform@v3
         with:
-          terraform_version: "1.7.5"
+          terraform_version: "1.12.2"
       - name: "Terraform Init (Production)"
         run: terraform init
         working-directory: ${{ env.TF_WORKING_DIR }}
