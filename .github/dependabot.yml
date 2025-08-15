@@ -1,0 +1,36 @@
+version: 2
+updates:
+  # Enable version updates for GitHub Actions
+  - package-ecosystem: "github-actions"
+    # Look for `.github/workflows` files in the root directory
+    directory: "/"
+
+    # Check weekly on a monday
+    schedule:
+      interval: "weekly"
+      day: "monday"
+
+    # Create at most 5 pull requests for version updates
+    open-pull-requests-limit: 5
+
+    # Add labels
+    labels:
+      - "dependencies"
+      - "github-actions"
+
+    # Groups all updates into one PR
+    groups:
+      github-actions:
+        patterns:
+          - "*" # Group all actions updates together
+
+    # Specify the target branch
+    target-branch: "main"
+    # Allow up-to-date branches to be rebased
+    rebase-strategy: "auto"
+
+    # Set the commit message
+    commit-message:
+      prefix: "chore"
+      prefix-development: "chore"
+      include: "scope"
