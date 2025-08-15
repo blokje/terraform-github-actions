@@ -11,6 +11,11 @@ on:
     branches:
       - main # Run these checks on any PR targeting the main branch
 
+permissions:
+  pull-requests: write
+  actions: write
+  contents: read
+
 jobs:
   # This job will detect changes first, so other jobs can use its outputs.
   detect_pr_changes:
@@ -76,8 +81,16 @@ jobs:
         working-directory: ${{ env.TF_WORKING_DIR }}
 
       - name: "Terraform Plan (Acceptance)"
-        run: terraform plan -no-color
+        run: terraform plan -no-color -out=tfplan
         working-directory: ${{ env.TF_WORKING_DIR }}
+
+      - name: "Add Terraform Plan Comment (Acceptance)"
+        uses: borchero/terraform-plan-comment@v2.4.1
+        with:
+          token: ${{ github.token }}
+          planfile: ${{ env.TF_WORKING_DIR }}/tfplan
+          working-directory: ${{ env.TF_WORKING_DIR }}
+          header: 📝 Terraform Plan (Acceptance Environment)
 
   terraform_checks_production:
     runs-on: ubuntu-latest
@@ -105,5 +118,13 @@ jobs:
         working-directory: ${{ env.TF_WORKING_DIR }}
 
       - name: "Terraform Plan (Production)"
-        run: terraform plan -no-color
+        run: terraform plan -no-color -out=tfplan
         working-directory: ${{ env.TF_WORKING_DIR }}
+
+      - name: "Add Terraform Plan Comment (Production)"
+        uses: borchero/terraform-plan-comment@v2.4.1
+        with:
+          token: ${{ github.token }}
+          planfile: ${{ env.TF_WORKING_DIR }}/tfplan
+          working-directory: ${{ env.TF_WORKING_DIR }}
+          header: 📝 Terraform Plan (Production Environment)

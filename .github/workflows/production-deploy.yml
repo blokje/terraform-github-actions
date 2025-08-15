@@ -13,6 +13,11 @@ on:
         required: true
         type: boolean
 
+permissions:
+  pull-requests: write
+  actions: write
+  contents: read
+
 env:
   TF_WORKING_DIR: environments/production
 
@@ -23,16 +28,28 @@ jobs:
     steps:
       - name: "Checkout repository"
         uses: actions/checkout@v5
+
       - name: "Setup Terraform"
         uses: hashicorp/setup-terraform@v3
         with:
           terraform_version: "1.12.2"
+
       - name: "Terraform Init (Production)"
         run: terraform init
         working-directory: ${{ env.TF_WORKING_DIR }}
+
       - name: "Terraform Plan (Production)"
         run: terraform plan -out=tfplan_production # Generate fresh plan based on current main branch code
         working-directory: ${{ env.TF_WORKING_DIR }}
+      
+      - name: "Add Terraform Plan Comment (Production)"
+        uses: borchero/terraform-plan-comment@v2.4.1
+        with:
+          token: ${{ github.token }}
+          planfile: ${{ env.TF_WORKING_DIR }}/tfplan_production
+          working-directory: ${{ env.TF_WORKING_DIR }}
+          header: 📝 Terraform Plan (Production Environment Deploy)
+      
       - name: "Upload Terraform Plan Artifact"
         uses: actions/upload-artifact@v4
         with:
@@ -48,18 +65,22 @@ jobs:
     steps:
       - name: "Checkout repository"
         uses: actions/checkout@v5
+
       - name: "Setup Terraform"
         uses: hashicorp/setup-terraform@v3
         with:
           terraform_version: "1.12.2"
+
       - name: "Terraform Init (Production)"
         run: terraform init
         working-directory: ${{ env.TF_WORKING_DIR }}
+
       - name: "Download Terraform Plan Artifact"
         uses: actions/download-artifact@v5
         with:
           name: tfplan_production # Name of the artifact
           path: ${{ env.TF_WORKING_DIR }} # Path to the binary plan file
+
       - name: "Terraform Apply (Production)"
         run: terraform apply tfplan_production # Apply the specific plan file
         working-directory: ${{ env.TF_WORKING_DIR }}
