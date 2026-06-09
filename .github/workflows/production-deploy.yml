@@ -27,10 +27,10 @@ jobs:
     if: inputs.run_apply == true # Only run apply if explicitly told to by the calling workflow
     steps:
       - name: "Checkout repository"
-        uses: actions/checkout@v5
+        uses: actions/checkout@v6
 
       - name: "Setup Terraform"
-        uses: hashicorp/setup-terraform@v3
+        uses: hashicorp/setup-terraform@v4
         with:
           terraform_version: "1.12.2"
 
@@ -43,7 +43,7 @@ jobs:
         working-directory: ${{ env.TF_WORKING_DIR }}
       
       - name: "Add Terraform Plan Comment (Production)"
-        uses: borchero/terraform-plan-comment@v2.4.1
+        uses: borchero/terraform-plan-comment@v3.1.0
         with:
           token: ${{ github.token }}
           planfile: ${{ env.TF_WORKING_DIR }}/tfplan_production
@@ -51,7 +51,7 @@ jobs:
           header: 📝 Terraform Plan (Production Environment Deploy)
       
       - name: "Upload Terraform Plan Artifact"
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: tfplan_production # Name of the artifact
           path: ${{ env.TF_WORKING_DIR }} # Path to the binary plan file
@@ -64,10 +64,10 @@ jobs:
       name: production # Associate with GitHub Environment for protection/visibility
     steps:
       - name: "Checkout repository"
-        uses: actions/checkout@v5
+        uses: actions/checkout@v6
 
       - name: "Setup Terraform"
-        uses: hashicorp/setup-terraform@v3
+        uses: hashicorp/setup-terraform@v4
         with:
           terraform_version: "1.12.2"
 
@@ -76,7 +76,7 @@ jobs:
         working-directory: ${{ env.TF_WORKING_DIR }}
 
       - name: "Download Terraform Plan Artifact"
-        uses: actions/download-artifact@v5
+        uses: actions/download-artifact@v8
         with:
           name: tfplan_production # Name of the artifact
           path: ${{ env.TF_WORKING_DIR }} # Path to the binary plan file
